@@ -2,7 +2,10 @@ package com.manage.app.controller;
 
 import com.manage.app.model.Department;
 import com.manage.app.service.DepartmentService;
+import com.manage.app.dto.EmployeeDTO;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -46,4 +49,19 @@ public class DepartmentController {
     public void delete(@PathVariable Long id) {
         svc.delete(id);
     }
+
+    // ✅ Add this method to get employees under a department
+    @GetMapping("/{id}/employees")
+public ResponseEntity<?> getEmployeesByDepartment(@PathVariable Long id) {
+    List<EmployeeDTO> employees = svc.getEmployeesByDepartment(id);
+    
+    if (employees.isEmpty()) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body("No employees in this department");
+    }
+    
+    return ResponseEntity.ok(employees);
+}
+
 }
